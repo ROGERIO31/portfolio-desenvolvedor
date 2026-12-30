@@ -94,7 +94,7 @@ Não há suíte de testes automatizados. A validação é por build, verificaç�
 
 ## Como trabalhei com IA
 
-Usei o Claude Code como assistente durante todo o projeto, mas as decisões de produto e de arquitetura foram minhas. O fluxo era: eu descrevia o problema e o comportamento esperado, a IA propunha e implementava, e eu revisava, testava no ambiente real e só então publicava. Também usei a IA para auditar o próprio código em busca de falhas de segurança e de desempenho, e conferi cada correção antes de aceitá-la.
+Desenvolvi o sistema aos poucos, com o auxílio da inteligência artificial (Claude Code).
 
 ## O que aprendi e próximos passos
 
