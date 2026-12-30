@@ -10,16 +10,14 @@ Projeto desenvolvido por mim, sozinho e de forma incremental, do atendimento no 
 
 ## Visão da arquitetura
 
-```mermaid
-flowchart LR
-    C["Cliente no WhatsApp"] --> E["Evolution API"]
-    E --> N["n8n + agente Gemini"]
-    E --> P["Painel ComAgente (Next.js na Vercel)"]
-    N -->|"consulta handoff e conhecimento"| D[("Supabase PostgreSQL<br/>um schema por empresa")]
-    P <--> D
-    D -->|"Realtime (WebSocket)"| P
-    P --> U["Atendentes, supervisores e Master"]
-```
+O sistema tem quatro blocos que conversam entre si:
+
+1. **WhatsApp e Evolution API.** O cliente escreve no WhatsApp da empresa. A Evolution API conecta esse número ao sistema, recebe as mensagens e envia as respostas, incluindo mídias e áudios.
+2. **n8n com agente de IA (Gemini).** Recebe a conversa, consulta o banco para saber se o contato está pausado e se há conhecimento da empresa sobre o assunto, e responde ao cliente usando o histórico como contexto.
+3. **Painel ComAgente (Next.js, na Vercel).** É onde atendentes, supervisores e o Master trabalham: conversas, CRM, dashboard, equipe e configurações. Também é por ele que o atendente assume ou devolve uma conversa.
+4. **Banco de dados (Supabase PostgreSQL).** Guarda tudo, com um schema separado para cada empresa. O Realtime avisa o painel por WebSocket quando chega uma mensagem nova, sem precisar recarregar a tela.
+
+Em resumo: o cliente fala com a IA pelo WhatsApp, a equipe acompanha e intervém pelo painel, e o banco é o ponto de encontro entre os dois.
 
 ## Como funciona o handoff
 
