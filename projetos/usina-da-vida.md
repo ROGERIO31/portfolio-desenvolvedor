@@ -1,6 +1,6 @@
 # Usina da Vida — plataforma de gestão de voluntários
 
-Plataforma institucional bilíngue e portal operacional de gestão do voluntariado para a Associação Comunitária Usina da Vida, no Arenoso, Salvador/BA. Projeto de extensão comunitária PWGV/UCSal.
+Plataforma institucional bilíngue e portal operacional de gestão do voluntariado para a Associação Comunitária Usina da Vida, Salvador/BA. Projeto de extensão comunitária PWGV/UCSal.
 
 Site publicado: https://usinadavida.org.br
 
