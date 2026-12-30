@@ -29,7 +29,7 @@ Plataforma institucional bilíngue e portal operacional de gestão do voluntaria
 Plataforma SaaS multiempresa de atendimento no WhatsApp com IA e transferência para atendente humano, publicada em https://comagente.vercel.app.
 
 - Chat em tempo real com mídias, áudios, respostas rápidas, CRM, transcrições, satisfação e agendamentos
-- Base de conhecimento consultada pela IA e pausa geral de emergência
+- Base de conhecimento inteligente com importação de documentos (PDF, TXT, imagem ou DOCX) e extração automática de perguntas e respostas pela IA no n8n; arquitetura de atendimento 24 horas em VPS na nuvem com EasyPanel, containers Docker, Evolution API e n8n rodando continuamente, além de pausa geral de emergência
 - Perfis Master, Supervisor e Atendente, com permissões por tela e distribuição de atendimentos
 - Teste grátis de 7 dias e assinatura recorrente pelo Asaas
 - Next.js 14, React 18 e TypeScript; NextAuth.js v4/JWT com bcryptjs
