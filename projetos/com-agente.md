@@ -6,7 +6,35 @@ Produção: https://comagente.vercel.app
 
 ## Sobre o projeto
 
-Projeto desenvolvido por mim, sozinho e de forma incremental, do atendimento no WhatsApp à cobrança, com o Claude Code como assistente de desenvolvimento. Defini o produto, a arquitetura e as prioridades, e revisei e validei o que foi gerado.
+Projeto desenvolvido por mim, sozinho e de forma incremental, do atendimento no WhatsApp ao painel de gestão, com o Claude Code como assistente de desenvolvimento. Defini o produto, a arquitetura e as prioridades, e revisei e validei o que foi gerado.
+
+## Visão da arquitetura
+
+```mermaid
+flowchart LR
+    C["Cliente no WhatsApp"] --> E["Evolution API"]
+    E --> N["n8n + agente Gemini"]
+    E --> P["Painel ComAgente (Next.js na Vercel)"]
+    N -->|"consulta handoff e conhecimento"| D[("Supabase PostgreSQL<br/>um schema por empresa")]
+    P <--> D
+    D -->|"Realtime (WebSocket)"| P
+    P --> U["Atendentes, supervisores e Master"]
+```
+
+## Como funciona o handoff
+
+É o ponto central do produto: a IA e a equipe nunca respondem ao mesmo tempo.
+
+1. O n8n consulta, antes de cada resposta, se aquele contato está pausado.
+2. Se o atendente assume a conversa, a IA fica pausada só para aquele contato.
+3. Ao devolver, a IA volta a responder e o histórico continua de onde parou.
+4. Existe uma pausa geral de emergência, que desliga a IA de uma empresa inteira de uma vez.
+
+O contrato entre o painel e o n8n é uma tabela simples por empresa, e qualquer mudança nele é combinada com o n8n antes, para não quebrar o atendimento.
+
+## CRM com IA
+
+O n8n identifica a intenção do cliente na conversa e o CRM move o contato pelas etapas do funil. Há uma proteção para o contato não voltar para uma etapa anterior por causa de uma mensagem posterior.
 
 ## O que foi construído
 
@@ -16,7 +44,6 @@ Projeto desenvolvido por mim, sozinho e de forma incremental, do atendimento no 
 - Base de conhecimento com perguntas, respostas e categorias consultadas pela IA, com envio de documentos (PDF, DOCX, TXT e imagem até 25 MB).
 - Equipe com atendentes e supervisores, permissões por tela e distribuição de atendimentos.
 - Painel Master para empresas, planos, proteções, diagnósticos, monitoramento e registro de erros.
-- Landing page, teste grátis de 7 dias e assinatura recorrente com pagamento pelo Asaas.
 - PWA responsivo e instalável no celular.
 
 ## Arquitetura e integrações
@@ -25,7 +52,6 @@ Projeto desenvolvido por mim, sozinho e de forma incremental, do atendimento no 
 - WhatsApp por empresa via Evolution API, com envio e recebimento de mensagens, mídias e áudios.
 - Automação e IA com n8n: um agente com o modelo Gemini responde ao cliente, usando o histórico da conversa como contexto.
 - Supabase PostgreSQL e Realtime para atualizar conversas sem recarregar a tela.
-- Asaas para checkout, assinatura recorrente e confirmação de pagamento por webhook.
 - Cloudflare R2 para mídia das conversas.
 - E-mail transacional com Nodemailer/SMTP.
 - Acesso ao banco em duas camadas: `pg` no servidor e `@supabase/supabase-js` no navegador, só para o Realtime.
@@ -59,8 +85,26 @@ Não há suíte de testes automatizados. A validação é por build, verificaç�
 - Interface: medição de tamanhos e estilos no navegador (`getBoundingClientRect` e `getComputedStyle`) e teste em tela de celular.
 - Conferência do deploy no ar após cada publicação.
 
+## Operação e observabilidade
+
+- Painel Master com monitoramento da plataforma, diagnóstico por empresa e registro de erros.
+- Cada empresa tem seu schema isolado, criado por uma rotina única, o que facilita auditar e corrigir um cliente sem afetar os outros.
+- Mudanças no banco feitas por migrações versionadas no repositório.
+- Deploy automático a cada publicação, com conferência da versão no ar.
+
+## Como trabalhei com IA
+
+Usei o Claude Code como assistente durante todo o projeto, mas as decisões de produto e de arquitetura foram minhas. O fluxo era: eu descrevia o problema e o comportamento esperado, a IA propunha e implementava, e eu revisava, testava no ambiente real e só então publicava. Também usei a IA para auditar o próprio código em busca de falhas de segurança e de desempenho, e conferi cada correção antes de aceitá-la.
+
+## O que aprendi e próximos passos
+
+- Medir antes de otimizar: os problemas de lentidão e de tráfego só ficaram claros depois de mapear as consultas e as chamadas de rede.
+- Isolar por empresa desde o início simplifica a segurança e a manutenção.
+- Contratos entre sistemas (painel e n8n) precisam ser estáveis e documentados.
+- Próximos passos: criar testes automatizados dos fluxos críticos e ampliar o monitoramento.
+
 ## Stack
 
-Next.js 14 (App Router), React 18 e TypeScript; NextAuth.js v4/JWT com bcryptjs; PostgreSQL no Supabase com `pg` no servidor e `@supabase/supabase-js` com Realtime no cliente; Zod; Tailwind CSS e CSS Modules; Evolution API; n8n com Gemini; Asaas; Cloudflare R2; Nodemailer/SMTP; PWA com service worker; ESLint e `tsc`; Docker; hospedagem na Vercel e automação em VPS com EasyPanel.
+Next.js 14 (App Router), React 18 e TypeScript; NextAuth.js v4/JWT com bcryptjs; PostgreSQL no Supabase com `pg` no servidor e `@supabase/supabase-js` com Realtime no cliente; Zod; Tailwind CSS e CSS Modules; Evolution API; n8n com Gemini; Cloudflare R2; Nodemailer/SMTP; PWA com service worker; ESLint e `tsc`; Docker; hospedagem na Vercel e automação em VPS com EasyPanel.
 
 > Código de produção, prompts, fluxos de automação e dados de clientes privados por segurança e LGPD. Capturas somente com dados fictícios.
