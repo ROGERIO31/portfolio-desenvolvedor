@@ -42,7 +42,7 @@ A associação controlava voluntários, ações e presença com planilhas, ficha
 
 ## Stack
 
-Next.js 16, React 19 e Node.js; Neon PostgreSQL; Leaflet/OpenStreetMap; ViaCEP e IBGE; Google Maps/Places; Nodemailer e Resend; Vercel e GitHub Actions.
+HTML5 semântico e CSS3 (acessibilidade WCAG AAA), Next.js 16, React 19 e Node.js; Neon PostgreSQL; Leaflet/OpenStreetMap; ViaCEP e IBGE; Google Maps/Places; Nodemailer e Resend; Vercel e GitHub Actions.
 
 ## Segurança (alto nível)
 

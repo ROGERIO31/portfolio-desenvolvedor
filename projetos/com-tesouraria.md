@@ -43,7 +43,7 @@ Na maioria das igrejas, o caixa da semana vive em caderno, planilha solta e grup
 
 ## Stack
 
-TypeScript, Next.js 16, React 19, Neon PostgreSQL, Drizzle ORM, Vercel, Tailwind CSS, Radix UI, ExcelJS e Web Push.
+TypeScript, Next.js 16, React 19, Neon PostgreSQL, Drizzle ORM, Vercel, HTML5, CSS3, Tailwind CSS, Radix UI, ExcelJS e Web Push.
 
 ## Segurança (alto nível)
 

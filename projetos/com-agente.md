@@ -56,7 +56,7 @@ Essa arquitetura separa responsabilidades: a VPS sustenta os serviços que preci
 
 ## Stack
 
-Next.js 14, React 18 e TypeScript; NextAuth.js/JWT; PostgreSQL no Supabase com Realtime; Evolution API; n8n com Gemini; Asaas; Redis; Cloudflare R2; Nodemailer/SMTP; Docker; Vercel e VPS com EasyPanel.
+HTML5, CSS3, Tailwind CSS e CSS Modules; Next.js 14, React 18 e TypeScript; NextAuth.js/JWT; PostgreSQL no Supabase com Realtime; Evolution API; n8n com Gemini; Asaas; Redis; Cloudflare R2; Nodemailer/SMTP; Docker; Vercel e VPS com EasyPanel.
 
 ## Segurança (alto nível)
 

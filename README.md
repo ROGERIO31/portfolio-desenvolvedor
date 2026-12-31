@@ -8,7 +8,7 @@ Formado em Análise e Desenvolvimento de Sistemas, com experiência prática no 
 
 ## Stack principal
 
-Next.js, React, TypeScript, Node.js, PWA, Tailwind CSS, CSS Modules, Radix UI, PostgreSQL, Supabase, Supabase Realtime, Neon, Drizzle ORM, NextAuth.js/JWT, Zod, APIs REST, Evolution API, n8n, Asaas, Nodemailer/SMTP, Vercel, VPS e EasyPanel.
+HTML5, CSS3, Next.js, React, TypeScript, Node.js, PWA, Tailwind CSS, CSS Modules, Radix UI, PostgreSQL, Supabase, Supabase Realtime, Neon, Drizzle ORM, NextAuth.js/JWT, Zod, APIs REST, Evolution API, n8n, Asaas, Nodemailer/SMTP, Vercel, VPS e EasyPanel.
 
 ## Projetos
 
